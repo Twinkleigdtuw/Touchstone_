@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Capsule</title>
+  <link rel="stylesheet" href="mood.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="emotion-bar" data-emotion="Happy" data-emoji="😊">
+      <label><span>😊</span> Joyful</label>
+      <input type="range" min="0" max="6" value="0" class="slider" />
+      <span class="emotion-output">Playful</span>
+    </div>
+
+    <div class="emotion-bar" data-emotion="Sad" data-emoji="😢">
+      <label><span>😢</span> Gloomy</label>
+      <input type="range" min="0" max="6" value="0" class="slider" />
+      <span class="emotion-output">Lonely</span>
+    </div>
+
+    <div class="emotion-bar" data-emotion="Angry" data-emoji="😠">
+      <label><span>😠</span> Furious</label>
+      <input type="range" min="0" max="6" value="0" class="slider" />
+      <span class="emotion-output">Let down</span>
+    </div>
+
+    <div class="emotion-bar" data-emotion="Fearful" data-emoji="😨">
+      <label><span>😨</span> Nervous</label>
+      <input type="range" min="0" max="6" value="0" class="slider" />
+      <span class="emotion-output">Scared</span>
+    </div>
+
+    <div class="emotion-bar" data-emotion="Disgusted" data-emoji="🤢">
+      <label><span>🤢</span> Disgusted</label>
+      <input type="range" min="0" max="4" value="0" class="slider" />
+      <span class="emotion-output">Disapproving</span>
+    </div>
+
+    <div class="emotion-bar" data-emotion="Surprised" data-emoji="😲">
+      <label><span>😲</span> Enthusiastic</label>
+      <input type="range" min="0" max="4" value="0" class="slider" />
+      <span class="emotion-output">Startled</span>
+    </div>
+  </div>
+   <a href="memories.html">
+        <button>Submit</button>
+    </a>
+
+  <section class="memory-suggestion" style="margin-top: 2rem;">
+  <h2>🌟 Memory Match</h2>
+  <div id="suggestedMemory" class="suggest-box">
+    <p>No memory suggested yet. Slide your emotions and click Submit!</p>
+  </div>
+ </section>
+
+
+  <script>
+  const emotionData = {
+    "Happy": ["Playful", "Content", "Interested", "Proud", "Accepted", "Powerful", "Peaceful"],
+    "Sad": ["Lonely", "Vulnerable", "Despair", "Guilty", "Depressed", "Hurt", "Empty"],
+    "Angry": ["Let down", "Humiliated", "Bitter", "Mad", "Frustrated", "Distant", "Critical"],
+    "Fearful": ["Scared", "Anxious", "Insecure", "Weak", "Rejected", "Threatened", "Worried"],
+    "Disgusted": ["Disapproving", "Disappointed", "Awful", "Repelled", "Judgmental"],
+    "Surprised": ["Startled", "Confused", "Amazed", "Excited", "Shocked"]
+  };
+
+  // Update emotion words as sliders move
+  document.querySelectorAll(".emotion-bar").forEach(bar => {
+    const emotion = bar.dataset.emotion;
+    const slider = bar.querySelector(".slider");
+    const output = bar.querySelector(".emotion-output");
+
+    slider.addEventListener("input", () => {
+      const value = parseInt(slider.value);
+      output.textContent = emotionData[emotion][value];
+    });
+  });
+
+  // Get most dominant mood and show memory
+  document.querySelector("button").addEventListener("click", () => {
+    const scores = {};
+    document.querySelectorAll(".emotion-bar").forEach(bar => {
+      const emotion = bar.dataset.emotion;
+      const slider = bar.querySelector(".slider");
+      scores[emotion] = parseInt(slider.value);
+    });
+
+    const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+    suggestMemory(dominant);
+  });
+
+  function suggestMemory(mood) {
+    const memoryLog = JSON.parse(localStorage.getItem('feelspace-memories')) || [];
+    const matches = memoryLog.filter(m => m.mood === mood || (mood === 'Sad' && m.mood === 'Happy'));
+
+    const suggestion = document.getElementById('suggestedMemory');
+    if (matches.length > 0) {
+      const pick = matches[Math.floor(Math.random() * matches.length)];
+      const isVideo = /\.(mp4|webm)$/i.test(pick.ipfsUrl);
+      const mediaTag = isVideo
+        ? `<video src="${pick.ipfsUrl}" controls style="max-width: 100%; border-radius: 12px;"></video>`
+        : `<img src="${pick.ipfsUrl}" alt="Memory" style="max-width: 100%; border-radius: 12px;" />`;
+
+      suggestion.innerHTML = `
+        <p><strong>Mood:</strong> ${pick.mood}</p>
+        <p><em>${pick.text}</em></p>
+        ${mediaTag}
+        <p><a href="${pick.ipfsUrl}" target="_blank">View on IPFS 🔗</a></p>
+      `;
+    } else {
+      suggestion.innerHTML = `<p>No memories found for mood "${mood}". Add some in the memory page!</p>`;
+    }
+  }
+</script>
+
+</body>
+</html> 
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add a Memory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Add a New Memory</h1>
+
+    <form id="memoryForm">
+      <label for="memoryText">Memory Text:</label>
+      <textarea id="memoryText" rows="3" required></textarea>
+
+      <label for="memoryMood">Select Mood:</label>
+      <select id="memoryMood" required>
+        <option value="Happy">Happy</option>
+        <option value="Sad">Sad</option>
+        <option value="Angry">Angry</option>
+        <option value="Fearful">Fearful</option>
+        <option value="Disgusted">Disgusted</option>
+        <option value="Surprised">Surprised</option>
+      </select>
+
+      <label for="memoryFile">Upload Image/Video:</label>
+      <input type="file" id="memoryFile" accept="image/*,video/*" required />
+
+      <button type="submit">Save Memory</button>
+      <a href="memoryGallery.html">
+      <button>View All Memories</button>
+</a>
+
+    </form>
+
+    <div id="uploadStatus" style="margin-top: 1rem;"></div>
+
+    <a href="index.html">
+      <button style="margin-top: 2rem;">Back to Mood</button>
+    </a>
+  </div>
+
+  <script src="scripts/ipfs.js"></script>
+  <script>
+    const form = document.getElementById('memoryForm');
+    const statusBox = document.getElementById('uploadStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const file = document.getElementById('memoryFile').files[0];
+      const memoryText = document.getElementById('memoryText').value;
+      const mood = document.getElementById('memoryMood').value;
+
+      if (!file || !memoryText || !mood) {
+        statusBox.innerText = 'Please complete all fields.';
+        return;
+      }
+
+      statusBox.innerText = 'Uploading to IPFS...';
+
+      try {
+        const ipfsUrl = await uploadToIPFS(file, memoryText);
+
+        const memory = {
+          text: memoryText,
+          mood,
+          ipfsUrl
+        };
+
+        const memoryLog = JSON.parse(localStorage.getItem('feelspace-memories')) || [];
+        memoryLog.push(memory);
+        localStorage.setItem('feelspace-memories', JSON.stringify(memoryLog));
+
+        statusBox.innerHTML = `✅ Uploaded! <a href="${ipfsUrl}" target="_blank">View</a>`;
+        form.reset();
+      } catch (err) {
+        statusBox.innerText = '❌ Upload failed: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
+ -->

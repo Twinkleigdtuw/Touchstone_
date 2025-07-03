@@ -1,0 +1,63 @@
+*{
+    padding: 0;
+    margin: 0;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-decoration: none; 
+}
+body {
+  background: url('image2.png') no-repeat center center/cover;
+  padding: 30px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.emotion-bar {
+  background: #edede9;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #cdb4db;
+  display: flex;
+  flex-direction: column;
+}
+
+.emotion-bar label {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.emotion-output {
+  font-weight: bold;
+  color: #590925;
+  font-size: 1.1em;
+  text-align: right;
+}
+button{
+    margin-left: 80rem;
+    background-color: black;
+    border: 0.05rem solid #f2cc8f;
+    height: 3rem;
+    width: 9rem;
+    color: #f2cc8f;
+    border-radius: 1rem;
+    font-size: 1rem;
+    /* padding: 1rem; */
+}
+button:hover {
+  color: #002029;
+  background-color: #f2cc8f;
+  border: 0.05rem solid black;
+}

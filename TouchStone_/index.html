@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TouchStone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg">
+    <div class="header">
+        <img src="logo.png" alt="Logo" id="logo">
+        <div class="bar">
+        <a href="index.html">Home</a >
+        <a href="#memo">Memories</a>
+        <a href="#footer">Contact Us</a>
+        <a href="#soc">Socials</a>
+        <a href="chat.html">Chatbot</a>
+        <a href="#footer">About</a>
+        </div>
+        <!-- <div class="contact"><button  onclick="location.href='wallet.html'">Connect Wallet</button></div> -->
+    </div>
+    <!-- <div class="mid">
+        <img src="image.png" alt="bg" class="bg" >
+        <div class="centered"> "Your emotions. <br> Your memories.  <br> Forever yours"</div>
+    </div> -->
+    <!-- <div class="bg"> -->
+      <p id="text1"><i><b>"Your emotions, <br>  Your memories,  <br> Forever yours"</b></i></p>
+      <p id="text2">Connect Wallet</p>
+      <br>
+      <br>
+      <button id="connectButton">Connect MetaMask</button>
+      <p id="walletAddress"></p>
+      <script>
+     const connectButton = document.getElementById('connectButton');
+     const walletDisplay = document.getElementById('walletAddress');
+
+     connectButton.addEventListener('click', async () => {
+      if (typeof window.ethereum !== 'undefined') {
+        try {
+          const provider = new ethers.providers.Web3Provider(window.ethereum);
+          await provider.send("eth_requestAccounts", []);
+          const signer = provider.getSigner();
+          const address = await signer.getAddress();
+          walletDisplay.innerText = `Connected Wallet: ${address}`;
+        } catch (error) {
+          console.error("Wallet connection failed:", error);
+          walletDisplay.innerText = `Error: ${error.message}`;
+        }
+      } else {
+        walletDisplay.innerText = "Please install MetaMask to connect.";
+      }
+      });
+     </script>
+  </div>
+
+    <div class="mood">
+        <!-- <img src="design.png" alt="design" class="design"> -->
+        <a href="mood.html"><img src="mood.png" id="capsule"></a>
+    </div>
+    <div class="memories">
+        <a href="memories.html"><h1 id="memo">My memories</h1></a>
+        <div class="day">
+            <div id="date">26 <br> June</div>
+            <div id="photo"><img src="flower.png" id="pic"></div>
+            <div id="data">
+                <div id="heading"><b>My endsems result!!</b></div>
+                <br>
+                <br>
+                <br>
+                <div id="story">Today I got my endsems results and I am pretty much satisfied. <br> Althought I did got a perfect score, still its good as per my <br> level of preparation...</div>
+                <br>
+                <br>
+                <div id="whatmood">Satisfied</div>
+            </div>
+        </div>
+        <div class="day">
+            <div id="date">27 <br> June</div>
+            <div id="photo"><img src="broken.png" id="pic"></div>
+            <div id="data">
+                <div id="heading"><b>He brokeup with me...</b></div>
+                <br>
+                <br>`
+                
+                <br>
+                <div id="story">I wokeup and check my insta and found that my love of life <br> just brokeup with me ,ahhhhhhh and its so painful!<br> it hurts more than a heartattack!</div>
+                <br>
+                <br>
+                <div id="whatmood">Very Sad</div>
+            </div>
+        </div>
+
+    </div>
+        <div class="memo"><b id="soc">Social Corner</b></div>
+        
+        <div id="connections">
+            <div class="friends">
+              
+                My friends
+                <div id="frndgrid">
+                    <img src="img1.png" id="icon">
+                    <div id="frndname">Himawari  <div id="username">@himi98</div></div>
+                </div>
+                <div id="frndgrid">
+                    <img src="img2.png" id="icon">
+                    <div id="frndname">Jayco <div id="username">@jayho34</div></div>
+                </div>
+                <div id="frndgrid">
+                    <img src="img3.png" id="icon">
+                    <div id="frndname">Shizuka <div id="username">@dazzel458</div></div>
+                </div>
+                <div id="frndgrid">
+                    <img src="img4.png" id="icon">
+                    <div id="frndname">Madri <div id="username">@hippo01</div></div>
+                </div>
+                <div id="frndgrid">
+                    <img src="img5.png" id="icon">
+                    <div id="frndname">Suniyo <div id="username">@ops781</div></div>
+                </div>
+            </div>
+            <div class="social">
+                Connect your TouchStone to 
+                <a href="#">
+                    <div id="socialicons">
+                    <img src="insta.png" id="mainicon">
+                    <div id="mainwrite">Instagram</div>
+                </div>
+                </a>
+                <a href="#">
+                    <div id="socialicons">
+                    <img src="snap.png" id="mainicon">
+                    <div id="mainwrite">Snapchat</div>
+                </div>
+                </a>
+                <a href="#">
+                    <div id="socialicons">
+                    <img src="twit.png" id="mainicon">
+                    <div id="mainwrite">Twitter</div>
+                </div>
+                </a>
+            </div>
+        </div>
+        <footer id="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-col company-info">
+          <h4>TouchStone</h4>
+          <p>
+            "Your emotions. <br> Your memories.  <br> Forever yours"
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Clients</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Testimonials</a></li>
+            <li><a href="#">Journal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col social">
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+          <button class="contact-btn">Contact Us</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025-2026 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+    
+</body>
+</html>

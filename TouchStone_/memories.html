@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Memories</title>
+  <link rel="stylesheet" href="memories.css">
+</head>
+<body>
+  <h1>Add your memories...</h1>
+  <div class="container">
+    
+    <textarea id="diaryText" placeholder="Write or speak your thoughts..."></textarea>
+
+    <div class="controls">
+      <button id="startMic">🎤 Start Speaking</button>
+      <input type="file" id="mediaInput" accept="image/*,video/*" multiple>
+      <button id="saveBtn">💾 Save to IPFS</button>
+    </div>
+
+    <div id="mediaPreview"></div>
+  </div>
+
+  <script src="memories.js"></script>
+</body>
+</html>
